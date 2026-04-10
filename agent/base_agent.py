@@ -1,13 +1,11 @@
 from __future__ import annotations
-from abc import ABC, abstractmethod
-from messages.message import Message
-from tools import (
-    calculate_sum,
-    execute_code
-)
-from config import load_config
-from utils.read_prompt import read_system_prompt
 
+from abc import ABC, abstractmethod
+
+from config import load_config
+from messages.message import Message
+from tools import calculate_sum, execute_code
+from utils.read_prompt import read_system_prompt
 
 
 class BaseAgent(ABC):
@@ -23,14 +21,13 @@ class BaseAgent(ABC):
         self.system_prompt = None
         self.llm_client = None
         self.cfg = load_config()
-    
+
     def get_system_prompt(self):
         return read_system_prompt()
-    
 
     def add_message(self, message: Message):
         self.chat_history.append(message)
-    
+
     @abstractmethod
     def act(self) -> list:
         """
@@ -46,7 +43,6 @@ class BaseAgent(ABC):
         This method must be implemented by any subclass of BaseAgent.
         """
         pass
-        
 
     @abstractmethod
     def compact_history(self):
@@ -63,5 +59,3 @@ class BaseAgent(ABC):
         This method must be implemented by any subclass of BaseAgent.
         """
         pass
-
-

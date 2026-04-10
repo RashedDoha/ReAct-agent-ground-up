@@ -1,42 +1,43 @@
-TOOLS = [{
-    "name": "calculate_sum",
-    "description": "Calculates the sum of two numbers",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "a": {"type": "number", "description": "The first number"},
-            "b": {"type": "number", "description": "The second number"}
+TOOLS = [
+    {
+        "name": "calculate_sum",
+        "description": "Calculates the sum of two numbers",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "a": {"type": "number", "description": "The first number"},
+                "b": {"type": "number", "description": "The second number"},
+            },
+            "required": ["a", "b"],
         },
-        "required": ["a", "b"]
+        "additionalProperties": False,
     },
-    "additionalProperties": False
-    
-},
-{
-    "name": "execute_code",
-    "description": "Executes the given code",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "code": {"type": "string", "description": "The code to execute"}
+    {
+        "name": "execute_code",
+        "description": "Executes the given code",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "code": {"type": "string", "description": "The code to execute"}
+            },
+            "required": ["code"],
         },
-        "required": ["code"]
+        "additionalProperties": False,
     },
-    "additionalProperties": False
-    
-},
-{
-    "name": "search_web",
-    "description": "Searches the web for the given query",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "query": {"type": "string", "description": "The search query"}
+    {
+        "name": "search_web",
+        "description": "Searches the web for the given query",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "The search query"}
+            },
+            "required": ["query"],
         },
-        "required": ["query"]
+        "additionalProperties": False,
     },
-    "additionalProperties": False
-}]
+]
+
 
 def get_tools():
     return TOOLS

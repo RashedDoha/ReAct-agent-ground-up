@@ -1,7 +1,9 @@
 from anthropic.types import ContentBlock
 
-from .base_client import BaseClient
 from config import load_config
+
+from .base_client import BaseClient
+
 
 class AnthropicClient(BaseClient):
     """
@@ -14,7 +16,7 @@ class AnthropicClient(BaseClient):
         self.config = load_config()
 
     def __new__(cls):
-        if not hasattr(cls, '_instance'):
+        if not hasattr(cls, "_instance"):
             cls._instance = super(AnthropicClient, cls).__new__(cls)
         return cls._instance
 
@@ -22,7 +24,7 @@ class AnthropicClient(BaseClient):
         message = self.client.messages.create(
             max_tokens=self.config.max_tokens,
             messages=messages,
-            model=self.config.model
+            model=self.config.model,
         )
 
         return message.content

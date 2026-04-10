@@ -5,11 +5,13 @@ to store configuration settings such as API keys, model names, and other paramet
 The `load_config` function reads the necessary configuration from environment variables and returns a Config instance.
 """
 
-from dataclasses import dataclass
-from dotenv import load_dotenv
 import os
+from dataclasses import dataclass
+
+from dotenv import load_dotenv
 
 load_dotenv()
+
 
 @dataclass
 class Config:
@@ -20,6 +22,7 @@ class Config:
     temperature: float = 0.7
     max_history: int = 10
 
+
 def load_config() -> Config:
     llm_api_key = os.getenv("ANTHROPIC_API_KEY")
     tavily_api_key = os.getenv("TAVILY_API_KEY")
@@ -29,16 +32,19 @@ def load_config() -> Config:
     max_history = int(os.getenv("MAX_HISTORY", "10"))
 
     if not llm_api_key:
-        raise ValueError("ANTHROPIC_API_KEY is not set in the environment variables.")
+        raise ValueError(
+            "ANTHROPIC_API_KEY is not set in the environment variables."
+        )
     if not tavily_api_key:
-        raise ValueError("TAVILY_API_KEY is not set in the environment variables.")
-    
+        raise ValueError(
+            "TAVILY_API_KEY is not set in the environment variables."
+        )
+
     return Config(
         llm_api_key=llm_api_key,
         tavily_api_key=tavily_api_key,
         model=model_name,
         max_tokens=max_tokens,
         temperature=temperature,
-        max_history=max_history
-
+        max_history=max_history,
     )

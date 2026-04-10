@@ -1,19 +1,19 @@
 """DOCSTRING
 This module provides a Console class for printing messages with different styles (success, error, info) and
  a utility function `iterate` for iterating over an iterable with a progress bar.
-The Console class uses the colorama library to add color to the console output, while the 
+The Console class uses the colorama library to add color to the console output, while the
 `iterate` function uses the progressbar library to display a progress bar during iteration.
 """
 
 from typing import Iterable
 
-from colorama import Fore, Style, init
 import progressbar
+from colorama import Fore, Style, init
 
 
 class Console:
     """
-    Console is a utility class for printing messages to the console 
+    Console is a utility class for printing messages to the console
     with different styles (success, error, info).
     It uses the colorama library to add color to the console output.
     """
@@ -48,8 +48,9 @@ class Console:
 
 def iterate(inputs: Iterable[float], description: str = "Processing"):
     input_list = list(inputs)
-    with progressbar.ProgressBar(max_value=len(input_list), prefix=description)\
-          as bar:
+    with progressbar.ProgressBar(
+        max_value=len(input_list), prefix=description
+    ) as bar:
         for i, item in enumerate(input_list):
             yield item
             bar.update(i + 1)

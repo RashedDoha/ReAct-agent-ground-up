@@ -1,7 +1,5 @@
-from .models import (
-	Thought,
-)
+from .models import Thought
 
 __all__ = [
-	"Thought",
+    "Thought",
 ]

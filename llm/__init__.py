@@ -1,5 +1,3 @@
 from .client import AnthropicClient
 
-__all__ = [
-    "AnthropicClient"
-]
+__all__ = ["AnthropicClient"]
