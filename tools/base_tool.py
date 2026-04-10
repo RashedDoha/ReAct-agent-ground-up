@@ -9,7 +9,7 @@ def tool(name: str, description: str | None = None):
         def tool_builder(*args, **kwargs):
             result = func(*args, **kwargs)
             return {
-                "name": func.__name__,
+                "name": name,
                 "description": description or func.__doc__ or "",
                 "result": result
             }
@@ -35,9 +35,9 @@ def execute_code(code: str) -> str:
         return completed.stderr.strip() or 'Code execution failed'
     return completed.stdout.strip() or 'Code executed successfully'
 
-@tool('search_web', 'Searches the web for the given query')
+@tool('search_web', 'Searches the internet for the given query')
 def search_web(query: str) -> list:
-    '''Searches the web for the given query'''
+    '''Searches the internet for the given query'''
     config = load_config()
     client = WebSearchClient(config.tavily_api_key)
     return client.search(query)

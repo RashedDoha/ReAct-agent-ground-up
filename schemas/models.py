@@ -1,24 +1,25 @@
-from pydantic import BaseModel, Field
-from typing import Dict, Any, Literal, TypedDict
+from pydantic import BaseModel, Field, ConfigDict
+from typing import Any, Literal, TypedDict
 
 
 class ChatMessage(TypedDict):
     role: Literal["user", "assistant"]
     content: str
 
-class Tool(BaseModel):
-    name: str = Field(..., description="The name of the tool")
-    description: str = Field(..., description="A brief description of the tool")
-    parameters: Dict[str, Any] = Field(..., description="The parameters required by the tool")
-
+class ToolCall(BaseModel):
+    name: str = Field(..., description="The name of the tool to use")
+    arguments: dict[str, Any] = Field(..., description="The arguments to pass to the tool")
 
 class Thought(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     text: str = Field(..., description="The text of the thought")
     reasoning: str = Field(..., description="The reasoning behind the thought")
     plan: str = Field(..., description="The plan associated with the thought")
     criticism: str = Field(..., description="The criticism of the thought")
     speak: str = Field(..., description="The spoken representation of the thought")
+    tool: ToolCall = Field(..., description="The tool to invoke")
 
 class Action(BaseModel):
-    tool: Tool = Field(..., description="The tool to be used for the action")
-    tool_input: Dict[str, Any] = Field(..., description="The input parameters for the tool")
+    model_config = ConfigDict(extra="forbid")
+    tool: ToolCall = Field(..., description="The tool to invoke")
+    

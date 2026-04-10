@@ -7,8 +7,10 @@ TOOLS = [{
             "a": {"type": "number", "description": "The first number"},
             "b": {"type": "number", "description": "The second number"}
         },
+        "required": ["a", "b"]
     },
-    "required": ["a", "b"]
+    "additionalProperties": False
+    
 },
 {
     "name": "execute_code",
@@ -18,8 +20,10 @@ TOOLS = [{
         "properties": {
             "code": {"type": "string", "description": "The code to execute"}
         },
+        "required": ["code"]
     },
-    "required": ["code"]
+    "additionalProperties": False
+    
 },
 {
     "name": "search_web",
@@ -29,8 +33,9 @@ TOOLS = [{
         "properties": {
             "query": {"type": "string", "description": "The search query"}
         },
+        "required": ["query"]
     },
-    "required": ["query"]
+    "additionalProperties": False
 }]
 
 def get_tools():

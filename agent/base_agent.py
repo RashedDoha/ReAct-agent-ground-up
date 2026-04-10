@@ -48,7 +48,6 @@ class BaseAgent(ABC):
         pass
         
 
-
     @abstractmethod
     def compact_history(self):
         """

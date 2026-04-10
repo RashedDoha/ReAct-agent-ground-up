@@ -18,13 +18,13 @@ def main():
     
     agent = ReactAgent()
     Console.print_info("Agent initialized successfully.")
-    question = "Search the web for the latest news on the Iran war in 2026"
+    question = "Search the web for the latest news on Liverpool football club"
+    # question = "Perform the calculation 12345 + 67890 and return the result."
     Console.print_info(f"Question: {question}")
-    response = agent.execute(question)
-    for block in response:
-        print(block.text)
-        print("\n---\n")
+    agent.execute(question)
+    
 
 
 if __name__ == "__main__":
     main()
+    # print(read_system_prompt())
