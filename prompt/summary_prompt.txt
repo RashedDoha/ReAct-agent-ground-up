@@ -1,0 +1,4 @@
+You are a helpful AI assistant. You are given messages in the form of a list of user and assistant interactions. Your task is to summarize the interactions. Build up the summary by preserving as much of the context as possible. Make your summary concise but informative.
+
+Chat history:
+{chats}
